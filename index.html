@@ -619,6 +619,59 @@ const initialLibrary = {
     coaches: [
       {role:'Тренер', name:'Зюк Виктор Александрович'}
     ]
+  },
+  armada: {
+    name: 'Армада',
+    intro: '',
+    roster: [
+      {num:'50', pos:'Вр', name:'Шаповалов Всеволод'},
+      {num:'65', pos:'Вр', name:'Бабушкин Георгий'},
+      {num:'7',  pos:'Нап', name:'Саламонов Борис (А)'},
+      {num:'8',  pos:'Нап', name:'Гринь Денис'},
+      {num:'9',  pos:'Нап', name:'Полябин Даниил'},
+      {num:'10', pos:'Защ', name:'Петухов Матвей'},
+      {num:'12', pos:'Нап', name:'Амирян Владимир'},
+      {num:'17', pos:'Нап', name:'Крымский Артур'},
+      {num:'23', pos:'Защ', name:'Рахимов Яромир'},
+      {num:'26', pos:'Защ', name:'Агафонов Артем'},
+      {num:'27', pos:'Защ', name:'Ничипоренко Михаил'},
+      {num:'30', pos:'Защ', name:'Шеповалов Иван'},
+      {num:'35', pos:'Защ', name:'Ильин Максим'},
+      {num:'40', pos:'Нап', name:'Васильев Василий (А)'},
+      {num:'47', pos:'Нап', name:'Былинкин Святослав'},
+      {num:'71', pos:'Нап', name:'Сулейманов Осман (К)'},
+      {num:'88', pos:'Нап', name:'Руссо Теодор'},
+      {num:'89', pos:'Защ', name:'Алеев Богдан'}
+    ],
+    coaches: [
+      {role:'Главный тренер', name:'Яковенко Вячеслав Васильевич'},
+      {role:'Тренер', name:'Логинов Владимир Вячеславович'}
+    ]
+  },
+  ak7: {
+    name: 'АК7',
+    intro: '',
+    roster: [
+      {num:'1',  pos:'Вр', name:'Сергеев Семён'},
+      {num:'33', pos:'Вр', name:'Никонов Владислав'},
+      {num:'3',  pos:'Защ', name:'Митин Павел'},
+      {num:'7',  pos:'Защ', name:'Гончаров Марк'},
+      {num:'8',  pos:'Нап', name:'Ольховский Максим'},
+      {num:'10', pos:'Нап', name:'Назимов Евгений (К)'},
+      {num:'11', pos:'Защ', name:'Диденко Артём'},
+      {num:'15', pos:'Нап', name:'Пальцев Иван'},
+      {num:'18', pos:'Нап', name:'Смирнов Демид'},
+      {num:'23', pos:'Нап', name:'Карнаухов Иван'},
+      {num:'27', pos:'Нап', name:'Голов Михаил'},
+      {num:'28', pos:'Защ', name:'Шапиро Илья'},
+      {num:'36', pos:'Нап', name:'Шадрин Елисей'},
+      {num:'48', pos:'Защ', name:'Брянский Никита'},
+      {num:'70', pos:'Нап', name:'Орлов Андрей (А)'},
+      {num:'91', pos:'Нап', name:'Силин Леонид'},
+      {num:'94', pos:'Нап', name:'Филаретов Кирилл (А)'},
+      {num:'99', pos:'Защ', name:'Мленик Ян'}
+    ],
+    coaches: []
   }
 };
 
@@ -627,15 +680,15 @@ function withIds(list){ return list.map(p => ({ id: nextId++, ...p })); }
 
 let state = {
   meta:{date:'', time:'', tour:'', arena:''},
-  teamA:'Лидер Ивантеевка', teamB:'Крылья 2016',
+  teamA:'Армада', teamB:'АК7',
   rosterA: [], rosterB: [],
   coachesA: [], coachesB: [],
   periods: [ [], [], [] ],
   eventType:'goal',
   activePeriod:0,
   library: {},
-  libOrder: ['lider2016','kryllia2016','metallist2014','kryllia2014','dragun2014','lvy','strelka','zenit'],
-  activeLibTab: 'lider2016'
+  libOrder: ['armada','ak7','lider2016','kryllia2016','metallist2014','kryllia2014','dragun2014','lvy','strelka','zenit'],
+  activeLibTab: 'armada'
 };
 
 // заполнить библиотеку
@@ -643,11 +696,11 @@ for(const key of state.libOrder){
   const t = initialLibrary[key];
   state.library[key] = { name:t.name, intro:t.intro, roster: withIds(t.roster), coaches: t.coaches.map(c=>({...c})) };
 }
-// по умолчанию в текущий матч загружаем Лидер Ивантеевка (А, слева) и Крылья 2016 (Б, справа)
-state.rosterA = state.library['lider2016'].roster.map(p=>({...p}));
-state.coachesA = state.library['lider2016'].coaches.map(c=>({...c}));
-state.rosterB = state.library['kryllia2016'].roster.map(p=>({...p}));
-state.coachesB = state.library['kryllia2016'].coaches.map(c=>({...c}));
+// по умолчанию в текущий матч загружаем Армада (А, слева) и АК7 (Б, справа)
+state.rosterA = state.library['armada'].roster.map(p=>({...p}));
+state.coachesA = state.library['armada'].coaches.map(c=>({...c}));
+state.rosterB = state.library['ak7'].roster.map(p=>({...p}));
+state.coachesB = state.library['ak7'].coaches.map(c=>({...c}));
 
 const STORAGE_KEY = 'hockey-match-state';
 
